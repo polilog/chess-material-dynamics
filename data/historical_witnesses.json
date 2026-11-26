@@ -30,5 +30,53 @@
     "terminal": "draw_stalemate",
     "fen": "5bnr/4p1pq/4Qpkr/7p/7P/4P3/PPPP1PP1/RNB1KBNR b KQ - 2 10",
     "material": {"white": [8, 2, 2, 2, 1], "black": [4, 1, 1, 2, 1]}
+  },
+  {
+    "id": "white_two_rooks_draw",
+    "san": "b4 f6 d4 e5 dxe5 Bxb4+ Nc3 fxe5 Qxd7+ Kxd7 e3 Bxc3+ Bd2 Bxd2+ Kxd2 a6 Bxa6 bxa6 Nf3 e4 c4 exf3 gxf3 Bb7 Rab1 Bxf3 Rxb8 Ke6+ Rxd8 Kf7 Rxa8 c5 Rxg8 a5 Rxg7+ Kf6 Rxh7 Bd5 Rxh8 Bxc4 Re8 Bxa2 f4 Bb1 Rxb1 Kf7 h3 c4 Rb3 Kf6 Ke1 Kg6 f5+ Kxf5 Rb6 a4 Ke2 a3 e4+ Kf4 Rd6 Kg5 Rd7 Kh4 e5 Kxh3 e6 Kh2 e7 Kh1 Rd4 a2 Rxc4 a1=Q Kf2 Qa3 Rcc8 Qxe7 Rxe7 Kh2 Rcc7 Kh3 Re1 Kh2 Rc3",
+    "plies": 85,
+    "terminal": "draw_stalemate",
+    "fen": "8/8/8/8/8/2R5/5K1k/4R3 b - - 6 43",
+    "material": {
+      "white": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "black": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "live_alternative": "Rh7#"
+  },
+  {
+    "id": "black_two_rooks_draw",
+    "san": "Nf3 h6 a4 f5 e3 e5 Nxe5 c5 Nxd7 Qxd7 a5 Qxd2+ Bxd2 g6 a6 bxa6 Bxa6 Bxa6 Rxa6 Nxa6 c3 g5 b4 Nxb4 cxb4 cxb4 Bxb4 Bxb4+ Nd2 Bxd2+ Kxd2 a6 h3 g4 hxg4 fxg4 Qxg4 Ra7 Qxg8+ Rxg8 Rxh6 Rxg2 Rxa6 Rxa6 Ke1 Rxf2 Kd1 Kd7 Ke1 Rd2 e4 Raa2 e5 Ke6 Kf1 Kxe5 Kg1 Rg2+ Kf1 Rae2",
+    "plies": 60,
+    "terminal": "draw_stalemate",
+    "fen": "8/8/8/4k3/8/8/4r1r1/5K2 w - - 4 31",
+    "material": {
+      "white": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "black": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    "live_alternative": "Kf6 Ke1 Rg1#"
   }
 ]

@@ -1,6 +1,6 @@
 # Stages D–F — barrier, conditional conclusions, and use
 
-**Status:** a proved transfer criterion and one chess-specific trajectory restriction, but no proof that `H_v \ R_v` is nonempty for the standard opening. The distinction matters: a sound certificate format is useful only after its hypotheses are discharged for a concrete target.
+**Status.** The two-rook parity theorem establishes that `H_D \ R_D` is nonempty from the standard opening under D-DTD, with and without the 75-move rule. The decisive cases and the D-WDL policy remain open. [Two-rook parity theorem](result.md#a-forbidden-material-for-a-drawn-opening)
 
 ## Stage D: a first-entry barrier theorem
 
@@ -32,7 +32,7 @@ These three failures have distinct causes: unknown opening rank, unproved WDL of
 | --- | --- | --- | --- |
 | W with strict DTM | DTM falls by one on every optimal ply; the rank-budget barrier applies to any fully covered entry layer. The transferred `KQ^a–K → KQ–K` strict-DTM exclusion and `KP–KQ^a → KP–K` pawn-side-win WDL exclusion hold under their source hypotheses. | Two 31-piece White-mate materials are replayed from the opening, including one with all Black resources intact. | Unknown: no complete entry cover or target-wide rank certificate. |
 | D-WDL | Every optimal move remains in the drawn WDL region; cycles and infinite optimal games are allowed. A [local concrete path](result.md#transferred-pawn-versus-queens-wdl-barrier) shows why a winning-side WDL barrier does not extend automatically to draws. | The 26-piece Loyd terminal stalemate material is replayed. | Unknown: the short legal game is not certified draw-preserving throughout. |
-| D-DTD | Finite DTD falls by one; the `KP–K` promotion fork forbids a nonterminal heavy-piece continuation on any fully optimal game containing that segment. `R_D-DTD⊆R_D-WDL`. | The same 26-piece terminal stalemate material belongs to `H_D`. | Unknown: the trajectory restriction does not exclude a material globally. |
+| D-DTD | Every optimal draw of finite DTD ends at the same ply. The two-rook materials on opposite sides of the board require opposite terminal parities. | Both `KRR–K` and `K–KRR` have verified stalemate histories from the opening. | At least one of the two is excluded under each rule model. |
 | L with strict DTM | The rank-budget barrier works with Black as winner. Both the queen-only and pawn-side-win exclusions transfer after color reflection **if** an optimal opening path actually reaches their Black-side source; color exchange does not create that prefix. | A 31-piece Black-mate material is replayed from the opening. | Unknown: no complete entry cover or target-wide rank certificate. |
 
 The historical witnesses are checked by [the replay script](../scripts/verify_historical_witnesses.py). A terminal mate or stalemate proves the final WDL value in the chosen rules. The script does not classify intermediate positions or any optimal opening prefix.

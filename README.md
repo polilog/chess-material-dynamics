@@ -2,9 +2,11 @@
 
 Which material compositions can occur in a game where **every move by both players is optimal from the standard starting position**?
 
-This project studies that question in a precise chess model without draw claims or automatic draws by move count or repetition. It separates three facts that are easy to conflate: a material can occur in a legal game, it can occur in a position with a given theoretical outcome, and it can occur after a fully optimal prefix from the opening.
+**If the standard opening is drawn and both players minimize distance to a terminal draw, at least one of `KRR–K` and `K–KRR` is absent from every optimal game.** Both materials occur in legal histories from the opening. This result holds with and without the automatic 75-move draw. [Theorem and proof](docs/result.md#a-forbidden-material-for-a-drawn-opening)
 
 ## Research progress
+
+The earlier results below use the baseline model without move-count or repetition draws. The new two-rook result uses the parity of the terminal ply. Its proof transfers to the 75-move model because the first appearance of either material resets the counter and the one-sided mate bound is 32 plies. [Rules and research plan](docs/research-strategy.md)
 
 The [Stage A analysis](docs/stage-a-complexity.md) proves a reduction in an explicit game family: even with a guaranteed winning start and a single material resource that can only disappear, deciding whether an outcome-compatible material is missing from all strict optimal paths can encode another game's WDL result. This is **not** a reduction for orthodox chess. It shows why a smaller answer and monotone material alone do not make the chess question easier.
 
@@ -14,7 +16,7 @@ The [Stage A2 audit](docs/stage-a2-literature.md) checks exact theorems about re
 
 [Stages D–F](docs/stages-d-f.md) prove a rank-budget first-entry barrier: a complete cover of optimal entries with local DTM smaller than the legal distance to a target would exclude that target without knowing opening DTM. No such cover has yet been certified for a concrete forbidden material. The document records the best conditional conclusion in each W, D-WDL, D-DTD, and L case.
 
-The [proof strategy](docs/research-strategy.md) turns the retained endgame results and the original research brief into an ordered program: recover historical target certificates, derive unavoidable resource-event frontiers, try to falsify each proposed cut, and only then prove an exclusion covering every optimal opening path.
+The bare-kings candidate would follow from an opening DTD of at most 31 plies. That bound remains open. [Bare-kings candidate](docs/research-strategy.md#first-target-with-the-opening-assumed-drawn)
 
 The [18-piece target dossier](docs/target-dossier-18.md) now proves an exact capture-and-promotion ledger for every legal history to `KP–KQ⁹R²B²N²`: Black retains all 16 resources, White makes no capture, and each first entry into a lower piece-count layer is after a Black capture with White to move. The claimed historical White-win certificate for this target is still unavailable, so `H_W` membership remains unverified.
 
@@ -39,7 +41,7 @@ The proof uses the legal choice to promote to a bishop or knight, immediately cr
 
 The retained queen-only DTM boundary has also been [regenerated in a focused audit](scripts/reproduce_queen_boundary.py) and transferred to the opening rules: conditional on a White win, a fully optimal game cannot visit `KQ^a–K` with `a≥4` and later `KQ–K`; the color-reflected conditional Black-win statement also holds. A [second focused audit](scripts/reproduce_pawn_queen_boundary.py) transfers the WDL-only restriction `KP–KQ^a → KP–K` for a pawn-side win and `a≥2`. It also checks a concrete D-WDL path that is excluded by D-DTD.
 
-These are **conditional trajectory restrictions**, not proofs that any material is absent from every optimal opening game. Their local forms were already present in the previous release; no novelty claim is made for them. The main conjecture remains open for a White win, a draw under either draw policy, and a Black win.
+These earlier restrictions exclude particular material sequences. The two-rook theorem establishes existence of an excluded material for D-DTD. The White-win, Black-win, and D-WDL cases remain open.
 
 ## Research map
 
@@ -51,11 +53,11 @@ These are **conditional trajectory restrictions**, not proofs that any material 
 | [Stage B: target screening](docs/stage-b-targets.md) | Verified historical controls and ranked candidate mechanisms |
 | [Stage C: existence attempts](docs/stage-c-existence.md) | Failed counting, horizon, and local-barrier arguments with exact missing conditions |
 | [Stages D–F: barrier and conclusions](docs/stages-d-f.md) | Proved transfer criterion, chess attempts, four-case status, and application limits |
-| [Proof strategy](docs/research-strategy.md) | Target sequence, universal-cut architecture, evidence gates, and first deliverable |
+| [Research strategy](docs/research-strategy.md) | Two-rook result, rules comparison, and remaining proof obligations |
 | [18-piece target dossier](docs/target-dossier-18.md) | Proved resource ledger, last-event split, and certificate gap |
 | [12-piece fallback dossier](docs/target-dossier-12.md) | Nine-queen resource ledger and weaker turn frontier |
 | [26-piece draw dossier](docs/target-dossier-draw.md) | Verified `H_D` target, capture frontier, and DTD gap |
-| [Proved result](docs/result.md) | Self-contained proof, terminal exception, and supporting lemmas |
+| [Proved results](docs/result.md) | Two-rook parity theorem and the earlier trajectory restrictions |
 | [Methods and next steps](docs/methods.md) | Literature, proof mechanisms, candidate targets, and missing links |
 | [Retained local study](docs/prior-work.md) | Endgame findings restored in this tree and their transfer limits |
 | [Local endgame theorems](docs/model-and-theorems.md) | Exact transition and trajectory barriers in the retained local model |
@@ -66,8 +68,8 @@ These are **conditional trajectory restrictions**, not proofs that any material 
 
 - **Proved in this investigation:** the abstract-game reduction and its limits; the rank-budget first-entry criterion; the 18-piece target resource ledger; the draw-policy inclusion; and a 79/80-ply historical lower bound for nine queens. The promotion-fork proof is given self-containedly, with prior-work provenance.
 - **Retained local evidence:** small-endgame transition and path results from [release `457fc79`](https://github.com/polilog/chess-material-dynamics/tree/457fc79d507ef5c3c78b5450f964f1df438976ca), now present again in `src/`, `results/`, and `proofs/`. Their model omits castling and does not certify optimal prefixes from the opening.
-- **Open:** whether any outcome-compatible, historically reachable material is absent from every fully optimal game from the standard start.
+- **Open:** which of the two opposite-color rook materials is excluded in each D-DTD model, and whether an exclusion exists in the decisive or D-WDL cases.
 
 The endgame data and solvers are in the working tree. Run `python3 scripts/reproduce.py structure` for the retained structural and witness checks. The short opening-history witnesses are reproducible with `python3 -m pip install -r requirements.txt` followed by `python3 scripts/verify_historical_witnesses.py`. No chess engine evaluation is treated as a proof of the starting position's value.
 
-Stages A–F now have explicit interim conclusions. The research remains active: no candidate has yet passed the required combination of historical witness, compatible WDL proof, and global exclusion from all optimal opening paths.
+Run `python3 scripts/reproduce_rook_parity.py` to regenerate and check the local rank certificate used by the opening theorem.

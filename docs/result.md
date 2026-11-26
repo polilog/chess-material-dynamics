@@ -1,4 +1,18 @@
-# Proved trajectory restriction
+# Proved material and trajectory restrictions
+
+## A forbidden material for a drawn opening
+
+**Theorem.** In either [rule model](research-strategy.md#rules-with-and-without-the-75-move-draw), assume the standard opening has minimax value D and both players minimize distance to terminal draw within WDL. At least one of `KRR–K` and `K–KRR` belongs to `H_D \ R_D`, where material is given in White–Black order. If the opening DTD is finite and even, `KRR–K` is excluded. If it is odd, `K–KRR` is excluded. If the opening DTD is infinite, both are excluded.
+
+**Historical witnesses.** The two saved histories from the standard start give a stalemate with White's two rooks after 85 plies and a stalemate with Black's two rooks after 60 plies. For each history a legal mating continuation branches from the penultimate position. This makes every proper prefix live and certifies that no earlier dead position interrupts the intended history. The histories and their mating alternatives fit the 75-move rule. Thus both materials belong to `H_D` in both models. [Witness data](../data/historical_witnesses.json) and [replay checker](../scripts/verify_historical_witnesses.py)
+
+**Local classification.** In every legal two-rook placement against a bare king, either the bare king is stalemated or the rook side can force mate in at most 32 plies. The focused regeneration covers `KRR–K`, `KR–K` and `K–K` with either side to move. For `KRR–K`, it checks 5,486,652 winning table entries and 9,790 stalemate entries, all of the latter with the bare king to move. For each certified win, rank zero is checkmate. At positive rank there is a strictly decreasing winning move on the rook side's turn, and every legal reply decreases rank on the bare king's turn. The checker audits the one-rook ranks used after a capture as well. These finite checks prove the mate bound and exhaust the four-piece table. The calculation reuses the existing move generator. Color reflection covers Black's rooks. Only the rook side can have castling rights, so it can still play its certified strategy by ignoring castling. En passant is unavailable. [Focused reproduction](../scripts/reproduce_rook_parity.py) and [rank checker](../src/verify/check_rook_parity.cpp)
+
+**From first appearance to the last move.** In the baseline, a drawn position with either material is already a stalemate by the local classification. In the counter model, consider the first appearance of either material in a play from the standard start. This is necessarily the result of a capture or promotion, since neither material is present initially and quiet moves other than promotions leave piece counts unchanged. Its halfmove counter is zero. The 32-ply mate bound still fits the counter from that state, so a nonstalemate entry is winning for the rook side in this model as well. A fully optimal drawn play preserves WDL D, so any appearance of either material on such a play must be its terminal stalemate.
+
+**Parity.** White moves first. Stalemate with White's two rooks has Black to move and ends the play on an odd ply. Stalemate with Black's two rooks has White to move and ends the play on an even ply. Every fully optimal draw from the opening ends at the same ply if opening DTD is finite. Therefore at most one of the materials can occur even across different tied lines, and the parity gives the exclusion in the theorem. If DTD is infinite, a draw-preserving finite terminal line cannot occur and neither material appears. ∎
+
+The theorem proves existence from the standard start without determining opening DTD. Identifying the excluded member for a particular model requires the opening DTD parity or a separate exclusion. The proof uses the shortest-draw tie-breaker. The decisive DTM cases and the D-WDL policy remain open.
 
 ## Promotion-fork theorem
 
@@ -55,7 +69,7 @@ This is a lower bound on **historical elapsed play**, not on DTM or DTD, and it 
 | --- | --- | --- |
 | White win, DTM | DTM decreases by one on every optimal ply; local barriers transfer only after their source is reached. | No |
 | Draw, D-WDL | Draw-preserving optimal paths can be infinite. | No |
-| Draw, D-DTD | Promotion-fork theorem; finite DTD decreases by one on every optimal ply. | No |
+| Draw, D-DTD | [Two-rook parity theorem](#a-forbidden-material-for-a-drawn-opening) covers every fully optimal game under both move-count rules. | Yes, at least one of `KRR–K` and `K–KRR`. |
 | Black win, DTM | Color-reflected local statements require an actual optimal opening prefix; color exchange does not preserve White's first move. | No |
 
 `UNKNOWN` means no proof has been established; it is not a negative finding. An endgame restriction can be lifted to a game from `s₀` only when the game is known to enter the relevant source class, with matching rules and turn information. It cannot by itself exclude the destination material from every optimal opening game.

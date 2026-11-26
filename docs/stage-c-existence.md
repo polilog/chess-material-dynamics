@@ -1,6 +1,6 @@
 # Stage C — first nonconstructive-existence attempts
 
-**Status:** no proof of `H_v \ R_v ≠ ∅` in any case. The attempts below isolate exact missing hypotheses and prevent a local observation from being reported as a global theorem.
+**Status.** The two-rook parity theorem proves `H_D \ R_D ≠ ∅` for D-DTD. It compares the parity of two different terminal materials across the entire family of optimal games. The earlier attempts below record the remaining gaps in counting, elapsed-time, and first-entry approaches. [Two-rook parity theorem](result.md#a-forbidden-material-for-a-drawn-opening)
 
 ## Attempt 1: count materials on one optimal game
 

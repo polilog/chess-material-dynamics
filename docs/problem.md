@@ -1,5 +1,7 @@
 # Research question and game model
 
+This document specifies the baseline rules used in the existing results. The research plan compares this baseline with a second model that adds only the automatic 75-move draw. [Rules comparison and research plan](research-strategy.md#rules-with-and-without-the-75-move-draw)
+
 ## State and rules
 
 Let `s₀` be the standard initial chess position. A state records piece placement, side to move, castling rights, and the en-passant option when available. A legal history starts at `s₀` and follows orthodox movement, capture, castling, en passant, and promotion rules. Checkmate, stalemate, and a *dead position* end the game. A position is dead only when checkmate is impossible for either side after **every** legal continuation, including cooperative continuations. An infinite game is a draw.

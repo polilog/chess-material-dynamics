@@ -4,6 +4,8 @@
 
 ## Focused boundary checks for the opening project
 
+To reproduce the table certificate for the two-rook opening theorem, run `python3 scripts/reproduce_rook_parity.py`. The checker regenerates `K–K`, `KR–K`, and `KRR–K` with the existing move generator and checks the decreasing mate ranks after every defensive reply. It also checks that each remaining `KRR–K` entry is a stalemate with the bare king to move. The two historical stalemates and their alternate mating continuations are verified by `python3 scripts/verify_historical_witnesses.py`. [Opening theorem](result.md#a-forbidden-material-for-a-drawn-opening)
+
 The following source-derived subset builds avoid regenerating the entire old corpus. They compile the released C++ move generator and retrograde logic in `work/`, then check only the boundaries transferred in the [current result](result.md). Install `requirements.txt` first; a C++17 compiler is required. The generated code replaces the old GCC-only umbrella header with standard C++ headers, so the focused checks also run with Clang.
 
 ```bash
